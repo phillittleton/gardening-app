@@ -1,0 +1,23 @@
+.PHONY: backend frontend db migrate run clean
+
+export DATABASE_URL?=postgresql+psycopg2://gardening_user:strongpassword@localhost:5432/gardening_app
+
+backend:
+	cd backend && python -m venv .venv && . .venv/Scripts/activate || . .venv/bin/activate && pip install -r requirements.txt
+
+frontend:
+	cd frontend && npm ci
+
+db:
+	cd backend && alembic upgrade head
+
+migrate:
+	cd backend && alembic revision --autogenerate -m "schema update" && alembic upgrade head
+
+run:
+	# Backend + frontend (POSIX only). Windows users: use setup.ps1
+	(cd backend && . .venv/bin/activate && uvicorn app.main:app --host 0.0.0.0 --port $${BACKEND_PORT:-8000} --reload &) \
+	(cd frontend && npm run dev)
+
+clean:
+	rm -rf backend/.venv frontend/node_modules

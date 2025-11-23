@@ -1,0 +1,10 @@
+fastapi==0.115.2
+uvicorn[standard]==0.32.0
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.9
+pydantic==2.9.2
+alembic==1.13.2
+python-icalendar==6.0.1
+python-dateutil==2.9.0.post0
+pytest==8.3.3
+hypothesis==6.112.3
